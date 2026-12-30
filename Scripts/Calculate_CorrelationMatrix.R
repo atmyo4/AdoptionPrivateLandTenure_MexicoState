@@ -6,7 +6,7 @@ library(tidyr)
 
 # ---------------------------------------------------------------
 # Pairwise correlation matrix across every numeric variable in
-# MasterDataset.xlsx's DataRaw sheet (mun_code/municipio excluded -
+# MasterDataset.xlsx's Data sheet (mun_code/municipio excluded -
 # identifiers, not variables). Pairwise-complete observations, since
 # several source variables have NAs for municipios their source
 # doesn't cover.
@@ -14,7 +14,7 @@ library(tidyr)
 
 base_dir <- "Datasets"
 
-data_raw <- read_excel("Datasets/MasterDataset.xlsx", sheet = "DataRaw")
+data_raw <- read_excel("Datasets/MasterDataset.xlsx", sheet = "Data")
 
 num_vars <- data_raw %>% select(-mun_code, -municipio) %>% select(where(is.numeric))
 cat("Variables included (", ncol(num_vars), "):\n", sep = "")
@@ -47,7 +47,7 @@ p <- ggplot(plot_df, aes(var1, var2, fill = r)) +
   theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5),
         axis.title = element_blank(),
         panel.grid = element_blank()) +
-  labs(fill = "r", title = "MasterDataset DataRaw: correlation matrix")
+  labs(fill = "r", title = "MasterDataset Data: correlation matrix")
 
 ggsave(file.path(out_dir, "CorrelationMatrix_DataRaw.png"), p,
        width = max(8, 0.35 * ncol(num_vars)), height = max(7, 0.35 * ncol(num_vars)), dpi = 150, limitsize = FALSE)

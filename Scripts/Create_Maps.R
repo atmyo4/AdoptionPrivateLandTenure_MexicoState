@@ -52,7 +52,7 @@ stopifnot(nrow(munis) == 121)
 crs_caption <- "Coordinate system: North America Lambert Conformal Conic | Datum: ITRF92 (GRS 1980 ellipsoid) | Projection: Lambert Conformal Conic (standard parallels 17.5N/29.5N)"
 boundary_note <- "Municipal boundaries were approximated to those of 1990 by merging municipalities created after 1990 (see Data and methods)."
 
-master <- read_excel(file.path(data_dir, "MasterDataset.xlsx"), sheet = "DataRaw") %>%
+master <- read_excel(file.path(data_dir, "MasterDataset.xlsx"), sheet = "Data") %>%
   select(mun_code, dp_rate, share_meas, indigenous_monolingual_share, driving_dist_km,
          mig_other_state_share, ejido_size_ha, n_nuc, parcelada_share, growth_i,
          Comunidad_share, indigenous_bilingual_share)

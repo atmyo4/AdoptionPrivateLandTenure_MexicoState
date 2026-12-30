@@ -36,7 +36,7 @@ Not every script needs every package above — `sf`/`terra`/`exactextractr`/`ele
 ```
 .
 ├── Datasets/           # Raw and cleaned source data, organized by source
-│   ├── MasterDataset.xlsx       # The final municipio-level dataset (DataRaw + DataClean sheets)
+│   ├── MasterDataset.xlsx       # The final municipio-level dataset (single "Data" sheet)
 │   ├── Tracker.xlsx              # Variable-by-variable provenance tracker (see below)
 │   ├── censopobyviv1990/         # 1990 Population & Housing Census (INEGI)
 │   ├── censoejidal1991_RD/       # 1991 VII Censo Ejidal (raw scans + digitized/cleaned tables)
@@ -48,7 +48,7 @@ Not every script needs every package above — `sf`/`terra`/`exactextractr`/`ele
 ├── Scripts/             # All R code, in rough pipeline order (see Script Reference)
 ├── Analysis/            # Generated analysis outputs
 │   ├── Maps/                     # Choropleth maps (Create_Maps.R)
-│   ├── Correlation/               # Correlation matrix of DataRaw variables
+│   ├── Correlation/               # Correlation matrix of Data-sheet variables
 │   ├── Tables/                    # Regression summary + full results tables
 │   └── VarDistribution/           # Per-variable distribution diagnostics
 ├── Manuscript.docx
@@ -101,9 +101,9 @@ Step 4 is driven entirely by the `source_vars` list at the top of `BuildMasterDa
 | `Merge_MuniBoundaries_1990.R` | `MuniBoundaries/Clean/MuniBoundaries_1990_EdoMex.shp` | Merges post-1990 municipio splits back into their 1990 parent, used by every spatial script |
 | `Calculate_Ruggedness.R` | `MuniBoundaries/Clean/Ruggedness_FINAL.xlsx` | Terrain ruggedness index (TRI) |
 | `Calculate_PrecipVariability.R` | `Precipitation/PrecipVariability_FINAL.xlsx` | Rainfall coefficient of variation (needs external raster data — see above) |
-| `BuildMasterDataset.R` | `Datasets/MasterDataset.xlsx` | Merges every `*_FINAL` table above by municipal code into `DataRaw`/`DataClean` |
+| `BuildMasterDataset.R` | `Datasets/MasterDataset.xlsx` | Merges every `*_FINAL` table above by municipal code into a single `Data` sheet |
 | `models_main.R` | `Analysis/Tables/SummaryStatistics_MainModel.xlsx`, `Analysis/Tables/RegressionResults_AllModels.xlsx` | Main model, all robustness checks, and the area-based check; every model's coefficient table, N, dispersion, and pseudo-R² is written to its own tab in `RegressionResults_AllModels.xlsx` |
-| `Calculate_CorrelationMatrix.R` | `Analysis/Correlation/CorrelationMatrix_DataRaw.xlsx` + `.png` | Pairwise correlations among `DataRaw` variables |
+| `Calculate_CorrelationMatrix.R` | `Analysis/Correlation/CorrelationMatrix_DataRaw.xlsx` + `.png` | Pairwise correlations among `Data`-sheet variables |
 | `Calculate_DistributionDiagnostics.R` | `Analysis/VarDistribution/DistributionDiagnostics_DataRaw.xlsx` | Skewness/distribution checks per variable |
 | `Calculate_EjidoComunidadTerritory_DominioPleno.R` | Console output only | Descriptive statewide statistics quoted in the manuscript |
 | `Create_Maps.R` | `Analysis/Maps/map1_*.png` … `map12_*.png` | Municipio-level choropleth maps |
@@ -114,7 +114,7 @@ Step 4 is driven entirely by the `source_vars` list at the top of `BuildMasterDa
 
 ## Key Outputs
 
-- `Datasets/MasterDataset.xlsx` — the final municipio-level dataset. `DataRaw` holds every variable pulled in by `BuildMasterDataset.R`'s `source_vars` list and is what every downstream script (`models_main.R`, `Calculate_CorrelationMatrix.R`, `Calculate_DistributionDiagnostics.R`, `Create_Maps.R`) actually reads; `models_main.R` then does its own filtering/transforming on top of it. `DataClean` is a narrower, curated subset of columns written alongside `DataRaw` but not currently read by any script.
+- `Datasets/MasterDataset.xlsx` — the final municipio-level dataset, a single `Data` sheet holding every variable pulled in by `BuildMasterDataset.R`'s `source_vars` list. Every downstream script (`models_main.R`, `Calculate_CorrelationMatrix.R`, `Calculate_DistributionDiagnostics.R`, `Create_Maps.R`) reads this sheet directly; `models_main.R` then does its own filtering/transforming on top of it.
 - `Analysis/Maps/` — choropleth maps of the response variable and every predictor
 - `Analysis/Tables/SummaryStatistics_MainModel.xlsx` — summary statistics for the main-model estimation sample
 - `Analysis/Tables/RegressionResults_AllModels.xlsx` — the main model and every robustness check, one tab per model

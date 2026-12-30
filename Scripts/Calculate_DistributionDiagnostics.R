@@ -6,7 +6,7 @@ library(ggplot2)
 
 # ---------------------------------------------------------------
 # Distribution diagnostics for every numeric variable in
-# MasterDataset.xlsx's DataRaw sheet: skewness, a normality test
+# MasterDataset.xlsx's Data sheet: skewness, a normality test
 # (Shapiro-Wilk), and whether a log transform would help.
 #
 # Decision rule:
@@ -31,7 +31,7 @@ library(ggplot2)
 # ---------------------------------------------------------------
 
 base_dir <- "Datasets"
-data_raw <- read_excel(file.path(base_dir, "MasterDataset.xlsx"), sheet = "DataRaw")
+data_raw <- read_excel(file.path(base_dir, "MasterDataset.xlsx"), sheet = "Data")
 
 num_vars <- data_raw %>% select(-mun_code, -municipio) %>% select(where(is.numeric))
 
@@ -108,7 +108,7 @@ p <- ggplot(plot_df, aes(value)) +
   facet_wrap(~variable, scales = "free", ncol = 5) +
   theme_minimal(base_size = 8) +
   theme(strip.text = element_text(size = 7)) +
-  labs(title = "MasterDataset DataRaw: variable distributions", x = NULL, y = NULL)
+  labs(title = "MasterDataset Data: variable distributions", x = NULL, y = NULL)
 
 n_vars <- ncol(num_vars)
 n_rows <- ceiling(n_vars / 5)

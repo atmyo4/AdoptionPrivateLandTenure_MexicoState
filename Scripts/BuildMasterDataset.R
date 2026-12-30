@@ -10,11 +10,9 @@ library(writexl)
 # source_vars, instead of being driven by Tracker.xlsx - the tracker's Var
 # name/File cells kept getting cleared or edited, breaking this script every
 # time. To add or drop a variable now, just add/remove its name in the right
-# source_vars entry (and, if it should also be in DataClean, in
-# data_clean_vars) - no tracker bookkeeping required.
+# source_vars entry - no tracker bookkeeping required.
 #
-# DataRaw: every variable listed in source_vars.
-# DataClean: only the variables listed in data_clean_vars.
+# Data: every variable listed in source_vars.
 #
 # Each *_FINAL file carries a municipal code column, so the merge key is
 # that code converted to integer (not the municipio name) - this avoids the
@@ -85,17 +83,6 @@ source_vars <- list(
   data_EuclideanDist = c("dist_zocalo_km")
 )
 
-# Variables that should also appear in DataClean (a subset of the names
-# above, plus mun_code/municipio which are always included)
-data_clean_vars <- c("dp_rate", "n_meas", "n_dp","ejidatarios_pnucleus", "mig_other_state_share",
-                      "indigenous_monolingual_share", "parcelada_share", "primary_sector_share",
-                      "driving_dist_km", "Comunidad_share",
-                      "groups_per_nucleus", "int_assoc_share", "participation_share",
-                      "irrigation_area_share", "cultivated_land_share",
-                      "ruggedness_tri",
-                      "precip_cv_1952_2007",
-                      "ejido_size_ha")
-
 # Pull one (mun_code, value) table per variable from its registered source
 var_tables <- lapply(names(source_vars), function(src_name) {
   src <- get(src_name)
@@ -128,8 +115,5 @@ DataRaw <- names_lookup %>%
   arrange(mun_code) %>%
   filter(mun_code != 125 & mun_code != 124 & mun_code != 123 & mun_code != 122)
 
-DataClean <- DataRaw %>%
-  select(mun_code, municipio, all_of(data_clean_vars))
-
-write_xlsx(list(DataRaw = DataRaw, DataClean = DataClean),
+write_xlsx(list(Data = DataRaw),
            path = file.path(base_dir, "MasterDataset.xlsx"))
