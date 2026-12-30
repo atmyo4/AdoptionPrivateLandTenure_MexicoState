@@ -145,33 +145,45 @@ report_model <- function(formula, label, data = dat) {
   cat("\nDispersion (quasibinomial):", round(disp, 2), "\n")
   cat("McFadden pseudo-R^2:       ", round(pseudo_r2, 3), "\n")
 
-  invisible(list(binom = binom_fit, quasi = quasi_fit))
+  # Same coefficient table, with the model's N/dispersion/pseudo-R^2
+  # appended as extra rows, for the per-model tab written to
+  # RegressionResults_AllModels.xlsx at the end of this script.
+  tbl_for_export <- bind_rows(
+    tbl,
+    data.frame(term = "", estimate = NA, odds_ratio = NA,
+               se_binomial = NA, se_robust_quasi = NA, p_value_robust = NA),
+    data.frame(term = c("N", "Dispersion (quasibinomial)", "McFadden pseudo-R2"),
+               estimate = c(nrow(data), round(disp, 2), round(pseudo_r2, 3)),
+               odds_ratio = NA, se_binomial = NA, se_robust_quasi = NA, p_value_robust = NA)
+  )
+
+  invisible(tbl_for_export)
 }
 
 # ---- 7. Main model (Section 3.5, Table 1) ------------------------------------
-report_model(f_main, "MAIN MODEL (Section 3.5, Table 1) - dp/meas, full sample")
+res_main <- report_model(f_main, "MAIN MODEL (Section 3.5, Table 1) - dp/meas, full sample")
 
 # ---- 8. Robustness 1 of 4 (Section 3.6, Appendix Table 2) -------------------
 # Alternative measures, swapped in one at a time against the main model
 
 
-report_model(
+res_rob1_raincv <- report_model(
   build_formula(replace(vars_main, vars_main == "precip_cv_1952_1991", "precip_cv_1992_2007")),
   "ROBUSTNESS 1 of 4 (Appendix Table 2, col 2) - adoption-period rainfall CV (1992-2007) in place of pre-reform CV"
 )
 
 
-report_model(
+res_rob1_irrig <- report_model(
   build_formula(replace(vars_main, vars_main == "irrigation_area_share", "irrigation_ejidos_share")),
   "ROBUSTNESS 1 of 4 (Appendix Table 2, col 4) - share of ejidos with irrigation in place of irrigated-area share"
 )
 
-report_model(
+res_rob1_logejid <- report_model(
   build_formula(replace(vars_main, vars_main == "log_ejido_size", "log_ejid")),
   "ROBUSTNESS 1 of 4 (Appendix Table 2, col 5) - ejidatarios per nucleo in place of hectares per nucleo"
 )
 
-report_model(
+res_rob1_bilingual <- report_model(
   build_formula(replace(vars_main, vars_main == "indigenous_monolingual_share", "indigenous_bilingual_share")),
   "ROBUSTNESS 1 of 4 (Appendix Table 2, col 6) - bilingual indigenous-language share in place of monolingual share"
 )
@@ -179,7 +191,7 @@ report_model(
 # ---- 9. Robustness 2 of 4 (Section 3.6, Appendix Table 3) -------------------
 # Land-quality/risk block replaced wholesale by cooperation variables
 
-report_model(
+res_rob2_coop <- report_model(
   build_formula(vars_coop),
   "ROBUSTNESS 2 of 4 (Appendix Table 3) - cooperation variables in place of land-quality/risk block"
 )
@@ -188,8 +200,8 @@ report_model(
 # Restrict to municipalities with at least three measured nuclei, to check
 # sensitivity to small denominators
 
-report_model(f_main, "ROBUSTNESS 3 of 4 (Appendix Table 4) - n_meas >= 3 subsample",
-             data = filter(dat, n_meas >= 3))
+res_rob3_nmeas3 <- report_model(f_main, "ROBUSTNESS 3 of 4 (Appendix Table 4) - n_meas >= 3 subsample",
+                                 data = filter(dat, n_meas >= 3))
 
 # ---- 11. Robustness 4 of 4 (Section 3.6, Appendix Table 5) ------------------
 # Use all nuclei, not just measured ones, as the denominator - tests the
@@ -197,8 +209,8 @@ report_model(f_main, "ROBUSTNESS 3 of 4 (Appendix Table 4) - n_meas >= 3 subsamp
 
 f_nuc <- as.formula(paste("cbind(n_dp, n_nuc - n_dp) ~", paste(vars_main, collapse = " + ")))
 
-report_model(f_nuc, "ROBUSTNESS 4 of 4 (Appendix Table 5) - all nuclei as denominator",
-             data = filter(dat, !is.na(n_nuc)))
+res_rob4_allnuc <- report_model(f_nuc, "ROBUSTNESS 4 of 4 (Appendix Table 5) - all nuclei as denominator",
+                                 data = filter(dat, !is.na(n_nuc)))
 
 # ---- 12. Area-based robustness check (fractional response) -----------------
 # Same predictors as the main model (vars_main), but the response is
@@ -221,5 +233,22 @@ dat_area <- dat_area_raw |>
 cat("\nN (area-based robustness) =", nrow(dat_area), "\n")
 
 f_area <- as.formula(paste("dp_area_share ~", paste(vars_main, collapse = " + ")))
-report_model(f_area, "ROBUSTNESS (Area-based) - dp_area_share (a_dp/a_tot) in place of dp_rate (n_dp/n_meas)",
-             data = dat_area)
+res_area <- report_model(f_area, "ROBUSTNESS (Area-based) - dp_area_share (a_dp/a_tot) in place of dp_rate (n_dp/n_meas)",
+                          data = dat_area)
+
+# ---- 13. Export every model's results to one workbook, one tab per model ----
+# Sheet names are <=31 chars (Excel's limit) and map 1:1 to the models above.
+regression_results <- list(
+  Main_Table1               = res_main,
+  AppTable2_RainCV9207       = res_rob1_raincv,
+  AppTable2_IrrigEjidos      = res_rob1_irrig,
+  AppTable2_LogEjidatarios   = res_rob1_logejid,
+  AppTable2_IndigBilingual   = res_rob1_bilingual,
+  AppTable3_Cooperation      = res_rob2_coop,
+  AppTable4_NmeasGE3         = res_rob3_nmeas3,
+  AppTable5_AllNuclei        = res_rob4_allnuc,
+  AreaBased_DPAreaShare      = res_area
+)
+write_xlsx(regression_results,
+           path = file.path(tables_dir, "RegressionResults_AllModels.xlsx"))
+cat("\nSaved:", file.path(tables_dir, "RegressionResults_AllModels.xlsx"), "\n")

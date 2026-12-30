@@ -93,7 +93,7 @@ results <- bind_rows(lapply(num_vars, diagnose_var)) %>%
 cat("Recommendation counts:\n")
 print(table(results$recommendation))
 
-out_dir <- "Extra"
+out_dir <- "Analysis/VarDistribution"
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 write_xlsx(list(Diagnostics = results), path = file.path(out_dir, "DistributionDiagnostics_DataRaw.xlsx"))
 cat("\nSaved:", file.path(out_dir, "DistributionDiagnostics_DataRaw.xlsx"), "\n")

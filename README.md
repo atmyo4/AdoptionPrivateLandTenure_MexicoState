@@ -2,7 +2,7 @@
 
 This repository contains the data-cleaning pipeline, analysis code, and manuscript for a study of full private land ownership (*dominio pleno*) adoption among agrarian nuclei (ejidos and agrarian communities) in the State of Mexico. Mexico's 1992 agrarian reform allowed ejidatarios holding individual parcels within communal land to convert that land to full private ownership, but adoption was uneven across the state's municipalities. This project builds a municipio-level dataset from Mexican census and administrative sources and tests which municipal characteristics predict adoption, using a binomial/quasibinomial regression framework.
 
-> Author: Athena Tamayo-Luisce. The manuscript drafts are included in this repository (`Tamayo Athena Final Paper V1.docx`, `V2.docx`) — add a citation/preprint link here once one exists.
+> Author: Athena Tamayo-Luisce. The manuscript is included in this repository (`Manuscript.docx`) — add a citation/preprint link here once one exists.
 
 ## Table of Contents
 
@@ -49,10 +49,10 @@ Not every script needs every package above — `sf`/`terra`/`exactextractr`/`ele
 ├── Analysis/            # Generated analysis outputs
 │   ├── Maps/                     # Choropleth maps (Create_Maps.R)
 │   ├── Correlation/               # Correlation matrix of DataRaw variables
-│   └── Tables/                    # Regression summary tables
-├── Extra/                # Supplementary diagnostics
-├── Tamayo Athena Final Paper V1.docx
-└── Tamayo Athena Final Paper V2.docx
+│   ├── Tables/                    # Regression summary + full results tables
+│   └── VarDistribution/           # Per-variable distribution diagnostics
+├── Manuscript.docx
+└── README.md
 ```
 
 ## Required External Data (Not Included)
@@ -102,9 +102,9 @@ Step 4 is driven entirely by the `source_vars` list at the top of `BuildMasterDa
 | `Calculate_Ruggedness.R` | `MuniBoundaries/Clean/Ruggedness_FINAL.xlsx` | Terrain ruggedness index (TRI) |
 | `Calculate_PrecipVariability.R` | `Precipitation/PrecipVariability_FINAL.xlsx` | Rainfall coefficient of variation (needs external raster data — see above) |
 | `BuildMasterDataset.R` | `Datasets/MasterDataset.xlsx` | Merges every `*_FINAL` table above by municipal code into `DataRaw`/`DataClean` |
-| `models_main.R` | `Analysis/Tables/SummaryStatistics_MainModel.xlsx` | Main and robustness regression models |
+| `models_main.R` | `Analysis/Tables/SummaryStatistics_MainModel.xlsx`, `Analysis/Tables/RegressionResults_AllModels.xlsx` | Main model, all robustness checks, and the area-based check; every model's coefficient table, N, dispersion, and pseudo-R² is written to its own tab in `RegressionResults_AllModels.xlsx` |
 | `Calculate_CorrelationMatrix.R` | `Analysis/Correlation/CorrelationMatrix_DataRaw.xlsx` + `.png` | Pairwise correlations among `DataRaw` variables |
-| `Calculate_DistributionDiagnostics.R` | `Extra/DistributionDiagnostics_DataRaw.xlsx` | Skewness/distribution checks per variable |
+| `Calculate_DistributionDiagnostics.R` | `Analysis/VarDistribution/DistributionDiagnostics_DataRaw.xlsx` | Skewness/distribution checks per variable |
 | `Calculate_EjidoComunidadTerritory_DominioPleno.R` | Console output only | Descriptive statewide statistics quoted in the manuscript |
 | `Create_Maps.R` | `Analysis/Maps/map1_*.png` … `map12_*.png` | Municipio-level choropleth maps |
 
@@ -116,8 +116,10 @@ Step 4 is driven entirely by the `source_vars` list at the top of `BuildMasterDa
 
 - `Datasets/MasterDataset.xlsx` — the final municipio-level dataset (`DataRaw`: every variable pulled in; `DataClean`: the subset used in the main models)
 - `Analysis/Maps/` — choropleth maps of the response variable and every predictor
-- `Analysis/Tables/SummaryStatistics_MainModel.xlsx` — regression results
+- `Analysis/Tables/SummaryStatistics_MainModel.xlsx` — summary statistics for the main-model estimation sample
+- `Analysis/Tables/RegressionResults_AllModels.xlsx` — the main model and every robustness check, one tab per model
 - `Analysis/Correlation/` — correlation diagnostics
+- `Analysis/VarDistribution/` — per-variable distribution diagnostics
 
 ## References
 
