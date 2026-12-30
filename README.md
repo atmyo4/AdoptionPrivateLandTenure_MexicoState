@@ -114,20 +114,20 @@ Step 4 is driven entirely by the `source_vars` list at the top of `BuildMasterDa
 
 ## Key Outputs
 
-- `Datasets/MasterDataset.xlsx` — the final municipio-level dataset (`DataRaw`: every variable pulled in; `DataClean`: the subset used in the main models)
+- `Datasets/MasterDataset.xlsx` — the final municipio-level dataset. `DataRaw` holds every variable pulled in by `BuildMasterDataset.R`'s `source_vars` list and is what every downstream script (`models_main.R`, `Calculate_CorrelationMatrix.R`, `Calculate_DistributionDiagnostics.R`, `Create_Maps.R`) actually reads; `models_main.R` then does its own filtering/transforming on top of it. `DataClean` is a narrower, curated subset of columns written alongside `DataRaw` but not currently read by any script.
 - `Analysis/Maps/` — choropleth maps of the response variable and every predictor
 - `Analysis/Tables/SummaryStatistics_MainModel.xlsx` — summary statistics for the main-model estimation sample
 - `Analysis/Tables/RegressionResults_AllModels.xlsx` — the main model and every robustness check, one tab per model
 
 ## References
 
-INEGI. (1990). *XI Censo general de población y vivienda 1990: Tabulados básicos.* Información Demográfica y Social.
+INEGI. (1990). *XI Censo general de población y vivienda 1990: Tabulados básicos.* Información Demográfica y Social. https://www.inegi.org.mx/programas/ccpv/1990/
 
-INEGI. (1994). *Estado de México. Resultados definitivos. VII censo ejidal.*
+INEGI. (1994). *Estado de México. Resultados definitivos. VII censo ejidal.* INEGI. https://books.google.com.pr/books?id=BvaMDwAAQBAJ&source=gbs_navlinks_s
 
-INEGI. (1997). *Estado de México. Datos por ejido y comunidad agraria. XI Censo General de Población y Vivienda, 1990. VII Censo Agropecuario, 1991.*
+INEGI. (1997). *Estado de México. Datos por ejido y comunidad agraria. XI Censo General de Población y Vivienda, 1990. VII Censo Agropecuario, 1991.* INEGI. https://en.www.inegi.org.mx/app/biblioteca/ficha.html?upc=702825116729
 
-INEGI. (2007). *Censo ejidal (CAE) 2007.*
+INEGI. (2007). *Censo ejidal (CAE) 2007.* INEGI. https://www.inegi.org.mx/programas/cae/2007/
 
 ## Contact / Support
 
