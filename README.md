@@ -129,4 +129,4 @@ INEGI. (2007). *Censo ejidal (CAE) 2007.*
 
 ## Contact / Support
 
-For questions about this repository, contact Athena Tamayo-Luisce.
+For questions about this repository, contact Athena Tamayo-Luisce at athenatmyo4@gmail.com.
