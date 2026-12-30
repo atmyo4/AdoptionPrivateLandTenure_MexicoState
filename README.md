@@ -2,7 +2,7 @@
 
 This repository contains the data-cleaning pipeline, analysis code, and manuscript for a study of full private land ownership (*dominio pleno*) adoption among agrarian nuclei (ejidos and agrarian communities) in the State of Mexico. Mexico's 1992 agrarian reform allowed ejidatarios holding individual parcels within communal land to convert that land to full private ownership, but adoption was uneven across the state's municipalities. This project builds a municipio-level dataset from Mexican census and administrative sources and tests which municipal characteristics predict adoption, using a binomial/quasibinomial regression framework.
 
-The manuscript is included in this repository (`Manuscript.docx`) — add a citation/preprint link here once one exists.
+The manuscript is included in this repository (`Manuscript.docx`).
 
 ## Table of Contents
 
