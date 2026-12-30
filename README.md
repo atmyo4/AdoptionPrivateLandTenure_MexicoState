@@ -46,13 +46,11 @@ Not every script needs every package above — `sf`/`terra`/`exactextractr`/`ele
 │   ├── MuniBoundaries/           # Municipal boundary shapefiles (raw + the 1990-basis merge used throughout)
 │   └── Precipitation/            # Derived precipitation-variability table (raw rasters excluded, see below)
 ├── Scripts/             # All R code, in rough pipeline order (see Script Reference)
-├── Analysis/            # Generated analysis outputs
-│   ├── Maps/                     # Choropleth maps (Create_Maps.R)
-│   ├── Correlation/               # Correlation matrix of DataRaw variables
-│   └── Tables/                    # Regression summary tables
-├── Extra/                # Supplementary diagnostics
-├── Tamayo Athena Final Paper V1.docx
-└── Tamayo Athena Final Paper V2.docx
+└── Analysis/            # Generated analysis outputs
+    ├── Maps/                     # Choropleth maps (Create_Maps.R)
+    ├── Correlation/               # Correlation matrix of DataRaw variables
+    └── Tables/                    # Regression summary tables
+
 ```
 
 ## Required External Data (Not Included)
