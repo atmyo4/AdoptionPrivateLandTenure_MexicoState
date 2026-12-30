@@ -118,8 +118,6 @@ Step 4 is driven entirely by the `source_vars` list at the top of `BuildMasterDa
 - `Analysis/Maps/` — choropleth maps of the response variable and every predictor
 - `Analysis/Tables/SummaryStatistics_MainModel.xlsx` — summary statistics for the main-model estimation sample
 - `Analysis/Tables/RegressionResults_AllModels.xlsx` — the main model and every robustness check, one tab per model
-- `Analysis/Correlation/` — correlation diagnostics
-- `Analysis/VarDistribution/` — per-variable distribution diagnostics
 
 ## References
 
