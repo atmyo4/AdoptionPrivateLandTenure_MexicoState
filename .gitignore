@@ -1,0 +1,12 @@
+# OS cruft
+.DS_Store
+
+# R session artifacts
+.Rhistory
+.RData
+.RDataTmp
+.Rproj.user/
+
+# Word lock files
+~$*.doc
+~$*.docx
